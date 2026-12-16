@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($pageTitle) ?> | BeanStack · Auto Deploy Test 2</title>
+<title><?= e($pageTitle) ?> | BeanStack</title>
 <script>(function(){var theme='light';try{var saved=localStorage.getItem('beanstack-theme');if(saved==='dark'||saved==='light')theme=saved;}catch(error){console.warn('Theme preference could not be loaded.',error);}document.documentElement.dataset.theme=theme;}());</script>
 <link rel="icon" type="image/png" href="assets/brand/marieta-cafe-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
