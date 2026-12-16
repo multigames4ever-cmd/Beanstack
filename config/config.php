@@ -4,14 +4,15 @@
 declare(strict_types=1);
 session_start();
 
-$host = 'localhost';
-$dbname = 'beanstack';
-$dbuser = 'root';
-$dbpass = '';
+$host = getenv('DB_HOST') ?: 'localhost';
+$port = getenv('DB_PORT') ?: '3306';
+$dbname = getenv('DB_NAME') ?: 'beanstack';
+$dbuser = getenv('DB_USER') ?: 'root';
+$dbpass = getenv('DB_PASSWORD') ?: '';
 
 try {
     $pdo = new PDO(
-        "mysql:host={$host};dbname={$dbname};charset=utf8mb4",
+        "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
         $dbuser,
         $dbpass,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]

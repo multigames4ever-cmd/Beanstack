@@ -1,0 +1,53 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8086}:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: beanstack
+      DB_USER: beanstack_app
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the server .env file}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - recipe-uploads:/var/www/html/assets/uploads/recipes
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: beanstack
+      MARIADB_USER: beanstack_app
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the server .env file}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in the server .env file}
+    volumes:
+      - database-data:/var/lib/mysql
+      - ./database/beanstack.sql:/docker-entrypoint-initdb.d/01-beanstack.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8087:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: "3306"
+      PMA_ABSOLUTE_URI: https://pma.beanstack.tech/
+      PMA_ARBITRARY: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  database-data:
+  recipe-uploads:

@@ -1,0 +1,9 @@
+.git
+.vscode
+.env
+.env.*
+.php-cs-fixer.cache
+node_modules/
+vendor/
+database/
+README.md
